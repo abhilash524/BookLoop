@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head></head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>BookLoop - Read More, Spend Less</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">
+        <div class="logo-icon">📚</div>
+
+        <div>
+          <h1>BookLoop</h1>
+          <p>Read More, Spend Less.</p>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#books">Books</a>
+        <a href="#how">How It Works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- HOME SECTION -->
+
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h2>Give Books a Second Life!</h2>
+
+        <p>Buy, Sell and Exchange Second-Hand Books at Affordable Prices.</p>
+
+        <a href="#books" class="btn">Explore Books</a>
+      </div>
+
+      <div class="hero-image">📖</div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+
+    <section class="about" id="about">
+      <h2>About BookLoop</h2>
+
+      <p>
+        BookLoop is an innovative student-friendly startup that connects book
+        lovers. Our platform allows students to buy, sell and exchange used
+        textbooks, novels and educational materials. Our mission is to make
+        education affordable and encourage book reuse.
+      </p>
+    </section>
+
+    <!-- BOOK SECTION -->
+
+    <section class="books" id="books">
+      <h2>Explore Our Books</h2>
+
+      <p class="subtitle">Find your favourite books at affordable prices.</p>
+
+      <!-- SEARCH -->
+
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search books by title or author..."
+        onkeyup="searchBooks()"
+      />
+
+      <!-- FILTER BUTTONS -->
+
+      <div class="filters">
+        <button onclick="filterBooks('all')">All</button>
+
+        <button onclick="filterBooks('education')">Education</button>
+
+        <button onclick="filterBooks('programming')">Programming</button>
+
+        <button onclick="filterBooks('novels')">Novels</button>
+      </div>
+
+      <!-- BOOK CARDS -->
+
+      <div class="book-container" id="bookContainer">
+        <div class="book-card" data-category="education">
+          <div class="book-image">📘</div>
+
+          <h3>Engineering Mathematics</h3>
+
+          <p>Author: B.S. Grewal</p>
+
+          <h4>₹180</h4>
+
+          <button onclick="buyBook('Engineering Mathematics')">Buy Book</button>
+        </div>
+
+        <div class="book-card" data-category="programming">
+          <div class="book-image">💻</div>
+
+          <h3>Python Programming</h3>
+
+          <p>Author: Reema Thareja</p>
+
+          <h4>₹220</h4>
+
+          <button onclick="buyBook('Python Programming')">Buy Book</button>
+        </div>
+
+        <div class="book-card" data-category="education">
+          <div class="book-image">📗</div>
+
+          <h3>Computer Organization</h3>
+
+          <p>Author: Carl Hamacher</p>
+
+          <h4>₹250</h4>
+
+          <button onclick="buyBook('Computer Organization')">Buy Book</button>
+        </div>
+
+        <div class="book-card" data-category="novels">
+          <div class="book-image">📕</div>
+
+          <h3>Wings of Fire</h3>
+
+          <p>Author: A.P.J. Abdul Kalam</p>
+
+          <h4>₹150</h4>
+
+          <button onclick="buyBook('Wings of Fire')">Buy Book</button>
+        </div>
+
+        <div class="book-card" data-category="programming">
+          <div class="book-image">🖥️</div>
+
+          <h3>Java Programming</h3>
+
+          <p>Author: Herbert Schildt</p>
+
+          <h4>₹200</h4>
+
+          <button onclick="buyBook('Java Programming')">Buy Book</button>
+        </div>
+
+        <div class="book-card" data-category="novels">
+          <div class="book-image">📙</div>
+
+          <h3>The Alchemist</h3>
+
+          <p>Author: Paulo Coelho</p>
+
+          <h4>₹130</h4>
+
+          <button onclick="buyBook('The Alchemist')">Buy Book</button>
+        </div>
+      </div>
+
+      <p id="noResults" hidden>No books found!</p>
+    </section>
+
+    <!-- HOW IT WORKS -->
+
+    <section class="how" id="how">
+      <h2>How BookLoop Works</h2>
+
+      <div class="steps">
+        <div class="step">
+          <h3>01</h3>
+          <h4>Find a Book</h4>
+          <p>Search for your favourite books.</p>
+        </div>
+
+        <div class="step">
+          <h3>02</h3>
+          <h4>Choose a Book</h4>
+          <p>Select a book at an affordable price.</p>
+        </div>
+
+        <div class="step">
+          <h3>03</h3>
+          <h4>Contact Seller</h4>
+          <p>Connect with the book owner.</p>
+        </div>
+
+        <div class="step">
+          <h3>04</h3>
+          <h4>Exchange Books</h4>
+          <p>Buy, sell or exchange your books.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+
+    <section class="contact" id="contact">
+      <h2>Contact Us</h2>
+
+      <p>Have questions? Send us a message!</p>
+
+      <form onsubmit="sendMessage(event)">
+        <input type="text" placeholder="Enter Your Name" required />
+
+        <input type="email" placeholder="Enter Your Email" required />
+
+        <textarea placeholder="Enter Your Message" required></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+      <h2>📚 BookLoop</h2>
+
+      <p>Read More, Spend Less.</p>
+
+      <p>© 2026 BookLoop. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
